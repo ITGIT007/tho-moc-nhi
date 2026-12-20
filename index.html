@@ -2,17 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="b0cf3703f660">
+<meta name="build" content="3d073c1f7378">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#5d4037">
+<meta name="theme-color" content="#ffb74d">
 <title>Thợ Mộc Nhí – Đo Độ Dài và Chu Vi</title>
 <meta name="description" content="Game Toán lớp 3: dùng thước đo gỗ theo xăng-ti-mét và mi-li-mét, đo khi gỗ không đặt ở vạch 0, cưa gỗ đúng độ dài, đổi đơn vị và tính chu vi hàng rào vườn rau. Sai có giải thích. Chơi bằng bàn tay qua camera hoặc chuột/chạm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
-  :root { --a:#ffd54f; --c1:#6d4c41; --c2:#4e342e; --bd:#21130d; --pill:rgba(33,19,13,.85); }
+  :root { --a:#ffd54f; --c1:#e65100; --c2:#bf360c; --bd:#4e1f00; --pill:rgba(191,54,12,.88); }
   * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; overflow:hidden; background:#5d4037; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#ffb74d; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
   #game { position:fixed; inset:0; display:block; touch-action:none; }
   .hidden { display:none !important; }
   #hud { position:fixed; left:0; right:0; top:0; padding:max(8px, env(safe-area-inset-top)) 10px 8px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; pointer-events:none; z-index:2; }
@@ -752,7 +752,7 @@ const GAME = {
     for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * U * dt; p.life -= dt; } parts = parts.filter(p => p.life > 0);
   },
   draw(c, t) {
-    c.fillStyle = '#5d4037'; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 2; const pl = 46 * Math.max(U, 0.7); for (let y = pl; y < H; y += pl) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    c.fillStyle = '#ffcc80'; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(160,80,0,.25)'; c.lineWidth = 2; const pl = 46 * Math.max(U, 0.7); for (let y = pl; y < H; y += pl) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
     c.fillStyle = 'rgba(255,255,255,.05)'; for (let y = 0; y < H; y += pl * 2) c.fillRect(0, y, W, pl);
     if (!Q) return;
     panel(c, 12 * U, PR.y, W - 24 * U, PR.h, '#fff', 16); const fs = clamp(Math.min(W * 0.042, PR.h * 0.28), 15, 28 * U), ex = Math.min(PR.h * 0.6, 54 * U);
